@@ -1,0 +1,41 @@
+
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Job {
+  id              String   @id @default(cuid())
+
+  title           String
+  company         String
+  logo            String?
+
+  location        String
+
+  employmentType  String
+  experienceLevel String
+
+  salaryMin       Int
+  salaryMax       Int
+
+  skills          String
+
+  description     String
+
+  featured        Boolean @default(false)
+  remote          Boolean @default(false)
+
+  createdAt       DateTime @default(now())
+}
+
+model Favorite {
+  id      String @id @default(cuid())
+  userId  String
+  jobId   String
+}
